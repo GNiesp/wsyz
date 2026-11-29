@@ -16,6 +16,10 @@ Okres pomiaru to 12 tygodni, czyli horyzont modelu. Stany magazynowe są dziś w
 |---|---|---|---|---|
 | 860 | −10 | 35 | 15 | 900 |
 
+![Rys. 4.1](rysunki/G07_P1_rys4_1_K1.png)
+
+**Rys. 4.1. Skład kosztu zaopatrzenia na rower (K1, stan obecny) [zł/rower]**. Zakup komponentów to ok. 95 % kosztu. Transport i zapas dodają 50 zł, a rabaty odejmują tylko 10 zł. Model P2 ma obniżyć głównie zakup (tańsi dostawcy) i transport (łączenie kursów).
+
 **Skąd te liczby.** Zamówienia idą ad hoc u najszybszych dostawców D1–D3.
 - **Zakup:** koszyk BOM kosztuje u nich 860 zł.
 - **Transport:** 3 kursy tygodniowo dają 5 750 zł na 162 rowery, czyli ok. 35 zł/rower.
