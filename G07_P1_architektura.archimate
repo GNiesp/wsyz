@@ -28,7 +28,6 @@
     <element xsi:type="archimate:Node" name="Środowisko solvera" id="id-715c93024a7b4d8584d299ad3d859cf4"/>
   </folder>
   <folder name="Motivation" id="id-7865bf4b5a004176a0f5e12ebd969d07" type="motivation">
-    <element xsi:type="archimate:Stakeholder" name="Stakeholder" id="id-8c9b874df150448dbcfaccf9782294d6"/>
     <element xsi:type="archimate:Stakeholder" name="Zarząd BikeForge" id="id-2f9bd3090d6f4e09ab5b0a21e7fd2e31"/>
     <element xsi:type="archimate:Driver" name="Koszty zaopatrzenia i utrzymania zapasów" id="id-d020119452db450992a60f34d1da76c3"/>
     <element xsi:type="archimate:Stakeholder" name="Kierownik zakupów" id="id-e8c6f3ed402041b69ca1bc12ff7b22e9"/>
@@ -62,7 +61,6 @@
     <element xsi:type="archimate:ServingRelationship" id="id-93194701c6034baf9e4dfef35b4b7f41" source="id-83e186c3a812416aa9c7d09447c24515" target="id-615aef1e38ff47889a10fc89f3b698da"/>
     <element xsi:type="archimate:ServingRelationship" id="id-4ba7c00c6aaf47e4a59be98b726aba39" source="id-00f8296e82b5460b9205dbde40ea27d0" target="id-615aef1e38ff47889a10fc89f3b698da"/>
     <element xsi:type="archimate:ServingRelationship" id="id-9e0dde6480af461abe54dc0f0431e6e9" source="id-93f779ea055c4f6c8c322afec410c009" target="id-86cfc51a81e445eaad939d4512cc569f"/>
-    <element xsi:type="archimate:ServingRelationship" id="id-9d6be8cc1a984dd5be34bf856d2136dc" source="id-93f779ea055c4f6c8c322afec410c009" target="id-83e186c3a812416aa9c7d09447c24515"/>
     <element xsi:type="archimate:ServingRelationship" id="id-ee6f1dee663447c99c86c8864b57c65e" source="id-715c93024a7b4d8584d299ad3d859cf4" target="id-3d9aca3d03fe4cfb8873f285c34eef10"/>
     <element xsi:type="archimate:AssignmentRelationship" id="id-af0d0c14becc42678c8ea20737f8c631" source="id-84dd7c6595cf40e48823317fad6d8ab9" target="id-615aef1e38ff47889a10fc89f3b698da"/>
     <element xsi:type="archimate:AssignmentRelationship" id="id-28291b6fa3934634bc06804e11be2d11" source="id-f8e3ded72a964d19b8f55d35feef9d22" target="id-615aef1e38ff47889a10fc89f3b698da"/>
@@ -71,7 +69,6 @@
     <element xsi:type="archimate:InfluenceRelationship" id="id-116e1fd7c612409484b40d975471ff16" source="id-615aef1e38ff47889a10fc89f3b698da" target="id-f2b867ff779946e08dd8036a4319a4ee" strength="+"/>
     <element xsi:type="archimate:ServingRelationship" id="id-f08dbc823c184d4cbb0897b00ac6b5c3" source="id-a8e8b04f263e448f8308813a2381bc1e" target="id-615aef1e38ff47889a10fc89f3b698da"/>
     <element xsi:type="archimate:RealizationRelationship" id="id-d8e66e64b28e46c9969d551030cacf67" source="id-86cfc51a81e445eaad939d4512cc569f" target="id-05d2d82743b4492eb613bd141bbc03e4"/>
-    <element xsi:type="archimate:AssignmentRelationship" id="id-6e467f7b31ee4d41bf18d6ebec35cb3f" source="id-86cfc51a81e445eaad939d4512cc569f" target="id-83e186c3a812416aa9c7d09447c24515"/>
     <element xsi:type="archimate:RealizationRelationship" id="id-fa3420750a8649adad24d513c6b52e06" source="id-86cfc51a81e445eaad939d4512cc569f" target="id-83e186c3a812416aa9c7d09447c24515"/>
     <element xsi:type="archimate:RealizationRelationship" id="id-2788a45ca0004a828a57f0d184b1b068" source="id-86cfc51a81e445eaad939d4512cc569f" target="id-a8e8b04f263e448f8308813a2381bc1e"/>
     <element xsi:type="archimate:RealizationRelationship" id="id-d343d3cd6abd4d55a1f3921187c753fe" source="id-3d9aca3d03fe4cfb8873f285c34eef10" target="id-00f8296e82b5460b9205dbde40ea27d0"/>
