@@ -10,7 +10,7 @@ Oznaczenia źródeł: **W1–W5** = wykład (sl. = numer slajdu), **Z** = zało�
 | BOM | rama ×1, koło ×2, napęd ×1 | W1 sl.18 (MRP BF-CITY-28) |
 | Komponenty kupowane | ramy, koła, napędy, hamulce, siodła | opis projektu 1 |
 | Czas dostawy ramy | 3 tyg. | W1 sl.18 („7 · zamówienie”) |
-| Stan obecny | stany w arkuszu, ręczne przepisywanie | W2 sl.5 |
+| Stan obecny | stany magazynowe w arkuszu | W2 sl.5 |
 | Skutek braku planowania | stały zapas „na wszelki wypadek” | W1 sl.16 (ogólnie) |
 | Terminowość w firmie | OTIF sprzedaży 88 % → cel 95 % | W3 sl.12 |
 
@@ -50,7 +50,7 @@ Rabat liczymy od całej ilości, gdy jedno zamówienie komponentu u dostawcy w t
 | Próg [szt.] | ≥ 200 | ≥ 400 | ≥ 200 | ≥ 300 | ≥ 300 |
 | Rabat | 4 % | 3 % | 4 % | 3 % | 5 % |
 
-Wszystkie progi leżą powyżej potrzeby tygodniowej, więc rabat wymaga zamówienia na zapas. Przy koszyku 860 zł możliwy rabat wynosi najwyżej ok. 32 zł/rower.
+Rabat na ramę jest możliwy tylko u D2, bo pojemność D1 (150) jest mniejsza od progu (200). Wszystkie progi leżą powyżej potrzeby tygodniowej, więc rabat wymaga zamówienia na zapas. Przy koszyku 860 zł możliwy rabat wynosi najwyżej ok. 32 zł/rower.
 
 ## Pozostałe parametry (Z)
 | Parametr | Wartość |
@@ -58,5 +58,5 @@ Wszystkie progi leżą powyżej potrzeby tygodniowej, więc rabat wymaga zamówi
 | Koszt utrzymania zapasu | 0,45 % wartości / tydz. (≈ 23 %/rok) |
 | MOQ | 50 szt. (koła 100) na zamówienie |
 | Zapas bezpieczeństwa | 1 tydz. zużycia dla ramy i napędu (dostawa do 3 tyg.), 0,5 tydz. dla pozostałych |
-| Zapas początkowy | 2 tyg. zużycia |
+| Zapas początkowy | 4 tyg. zużycia (stan obecny: K3 = 12 / 4 = 3, rozdz. 4 sprawozdania) |
 | Pojemność magazynu | 2 500 j.m.; rama 1,0 · koło 0,6 · napęd 0,3 · hamulce 0,1 · siodło 0,2 j.m./szt. (2,8 j.m. na rower) |

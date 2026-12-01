@@ -842,7 +842,7 @@
       </extensionElements>
       <dataState id="Id_582fd797-afbd-458a-9c31-b52f6999e130" />
     </dataObject>
-    <dataObject id="Id_80122034-32e5-4b52-9c78-4395dbd5a4b4" name="Dokument pzryjęcia">
+    <dataObject id="Id_80122034-32e5-4b52-9c78-4395dbd5a4b4" name="Dokument przyjęcia">
       <extensionElements>
         <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
           <bizagi:BizagiProperties>
@@ -1752,7 +1752,10 @@
       </BPMNEdge>
       <BPMNEdge id="DiagramElement_485f2a33-6259-4f0d-83af-b0534eb0adae" bpmnElement="SF_17">
         <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
-        <waypoint x="1525" y="445" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1545" y="425" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1556" y="425" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1556" y="650" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1525" y="650" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
         <waypoint x="1525" y="737" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
       </BPMNEdge>
       <BPMNEdge id="DiagramElement_fb018241-1e00-4dbd-af8e-4ca424ff0bb7" bpmnElement="SF_18">

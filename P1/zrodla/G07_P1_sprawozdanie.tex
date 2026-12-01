@@ -1,0 +1,251 @@
+% Wygląd według WSYZ_2026Z_szablon_sprawozdania_P1.docx.
+% Carlito i Caladea to odpowiedniki Calibri i Cambrii (te same szerokości liter).
+\documentclass[10pt,a4paper]{extarticle}
+\usepackage{fontspec,polyglossia}
+\setmainlanguage{polish}
+\setmainfont{Carlito}[Path=fonty/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\newfontfamily\hfont{Caladea}[Path=fonty/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold]
+\usepackage[table]{xcolor}
+\usepackage[margin=18mm,top=17mm,bottom=15mm,headheight=10pt,headsep=4mm,footskip=8mm]{geometry}
+\usepackage{graphicx,tabularx,enumitem,titlesec,pdflscape,array,microtype,fancyhdr}
+\usepackage[hidelinks,pdftitle={G07 P1 – Zaopatrzenie w komponenty},pdfauthor={Grupa G07}]{hyperref}
+\graphicspath{{../rysunki/}}
+\input{dane_zespolu}
+% kolory z szablonu
+\definecolor{tyt}{HTML}{0F3D3E}\definecolor{zl}{HTML}{8A5A0F}\definecolor{txt}{HTML}{1C2B2D}\definecolor{szary}{HTML}{6B7B7C}
+\titleformat{\section}{\color{tyt}\hfont\fontsize{14}{16}\selectfont\bfseries}{\thesection.}{.35em}{}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\titleformat{\subsection}{\color{zl}\hfont\fontsize{11.5}{13}\selectfont\bfseries}{\thesubsection.}{.35em}{}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\newcommand{\lead}[1]{\textbf{#1.}\enspace}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=1.5em,topsep=1pt}
+\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4.5pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\h}{\rowcolor{tyt}}
+\newcommand{\n}[1]{\textcolor{white}{\textbf{#1}}}
+\newcommand{\tab}{\fontsize{9.5}{11}\selectfont\color{txt}}
+\newcommand{\figcap}[2]{{\small\textbf{Rys. #1.} #2\par}}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[R]{\fontsize{8}{9}\selectfont\color{szary}WSYZ 2026Z · Grupa 07 · P1}
+\fancyfoot[R]{\fontsize{8}{9}\selectfont\color{szary}\thepage}
+\emergencystretch=2em
+\newcommand{\motH}{108mm}\newcommand{\warH}{112mm}
+\begin{document}
+%---------------------------------------------------------------- strona tytułowa
+{\color{zl}\fontsize{9}{11}\selectfont\bfseries WSYZ 2026Z · PROJEKT BIKEFORGE\par}
+{\color{tyt}\hfont\fontsize{20}{24}\selectfont\bfseries Sprawozdanie P1 – model procesu\par}
+\vspace{2mm}
+{\tab\begin{tabularx}{\textwidth}{|P{58mm}|L|}
+\hline
+\h \n{Pole} & \n{Wartość}\\\hline
+Numer grupy & G07\\\hline
+Wylosowany projekt (nr i nazwa) & 1 – Zaopatrzenie w komponenty\\\hline
+Zakres & pełny\\\hline
+Data oddania & 01.12.2026\\\hline
+Wersja & 1.0\\\hline
+\end{tabularx}
+
+\vspace{2mm}
+\begin{tabularx}{\textwidth}{|P{50mm}|P{30mm}|P{20mm}|L|}
+\hline
+\h \n{Imię i nazwisko} & \n{Nr albumu} & \n{Rola} & \n{E-mail}\\\hline
+\osA & \albA & A & \mailA\\\hline
+\osB & \albB & B & \mailB\\\hline
+\osC & \albC & C & \mailC\\\hline
+\end{tabularx}}
+
+\vspace{1mm}
+%---------------------------------------------------------------- 1
+\section{Karta zespołu}
+Role: A – analityk procesu, B – modelarz, C – analityk wyników. Zadania roli D dzielą role B i C. W P1 rola C przejęła od roli A model ArchiMate, a rola B przejęła KPI.
+
+{\tab\begin{tabularx}{\textwidth}{|L|P{46mm}|P{24mm}|}
+\hline
+\h \n{Zadanie projektu} & \n{Osoba odpowiedzialna} & \n{Termin}\\\hline
+Model BPMN, opis procesu i przebiegu, rozdz. 2–3 (P1) & A – \osA & 27.11.2026\\\hline
+Dane i źródła, KPI, założenia, rozdz. 4 i 6 (P1) & B – \osB & 27.11.2026\\\hline
+Model ArchiMate: widok motywacji i widok warstwowy (P1) & C – \osC & 27.11.2026\\\hline
+Karta zespołu, opis widoków, rozdz. 1 i 5, skład (P1) & B – \osB & 27.11.2026\\\hline
+Specyfikacja, dane, rozwiązanie i interpretacja modelu MILP (P2) & B – \osB & 18.12.2026\\\hline
+Weryfikacja wyników na małej instancji (P2) & C – \osC & 18.12.2026\\\hline
+Zgodność specyfikacji z obiektami danych BPMN (P2) & A – \osA & 18.12.2026\\\hline
+BPMN i ArchiMate w wersji końcowej (P3) & A – \osA & 22.01.2027\\\hline
+Odoo: mapowanie, przypadek procesu, eksport do modelu (P3) & B – \osB & 22.01.2027\\\hline
+Scenariusze, symulacja w Bizagi, kokpit KPI, wnioski (P3) & C – \osC & 22.01.2027\\\hline
+Prezentacja końcowa & A, B, C & 22–29.01.2027\\\hline
+\end{tabularx}}
+
+Osoba do kontaktu: \textbf{\osA}
+%---------------------------------------------------------------- 2
+\section{Opis procesu}
+{\tab\begin{tabularx}{\textwidth}{|P{46mm}|L|}
+\hline
+\h \n{Pole} & \n{Opis}\\\hline
+Cel procesu & zapewnić komponenty do montażu na czas, przy możliwie niskim koszcie zakupu, transportu i zapasu (opis projektu 1, Z)\\\hline
+Zdarzenie początkowe & Tygodniowy cykl zakupów – zdarzenie czasowe (Z)\\\hline
+Zdarzenia końcowe & Faktura zapłacona – jedyne na poziomie głównym (opis projektu 1)\\\hline
+Właściciel procesu & Kierownik zakupów (Z)\\\hline
+Partnerzy zewnętrzni & Dostawca komponentów, Przewoźnik (opis projektu 1)\\\hline
+Grupa na mapie procesów & podstawowy – \textbf{Zaopatrzenie w części (procure-to-pay)} (W3 sl. 9); w APQC kategoria 4. Łańcuch dostaw produktów (W3 sl. 8)\\\hline
+\end{tabularx}}
+
+{\small Z = założenie zespołu, W = wykład, sl. = slajd.}
+
+\lead{Kontekst i granice} Proces obejmuje zakup pięciu grup komponentów (ramy, koła, napędy, hamulce, siodła) od czterech dostawców (D1–D4). Plan montażu to \textbf{162 rowery/tydz.} (700 rowerów/mies., moc 750; W3 sl. 12, W5 sl. 21), a horyzont planowania to 12 tygodni. Kierownica z przykładu BOM (W1 sl. 18) jest poza zakresem. Uczestnicy (tory, Z) to Planowanie produkcji, Dział zakupów, Magazyn i Księgowość. System to Odoo (Zakupy, Magazyn, Faktury) z modelem MILP.
+
+Jedna instancja procesu to obsługa zamówienia u jednego dostawcy. Plan i wysyłka zamówień (zadanie wieloinstancyjne) są wspólne dla dostawców. Dalszy przebieg diagram pokazuje w uproszczeniu dla jednego zamówienia. Dostawy są na warunkach \textbf{FCA}: towar ładuje dostawca, a transport do Warszawy organizuje i opłaca BikeForge. Dlatego \textbf{Przewoźnik} jest osobnym partnerem.
+
+\lead{Stan obecny a cel zmiany} Dziś stany magazynowe są w arkuszu (W2 sl. 5), a zamówienia zakupu składa się ad hoc u najszybszych dostawców (Z). Skutki to stały zapas „na wszelki wypadek” (W1 sl. 16), utracone rabaty progowe i drogi transport. Docelowo cotygodniowy model MILP współpracuje z \textbf{Odoo}, a potwierdzanie terminów, przyjęcia i rozliczanie faktur są uporządkowane.
+%---------------------------------------------------------------- 3
+\begin{landscape}
+\thispagestyle{empty}\enlargethispage{14mm}
+\vspace*{-10mm}{\hfill\fontsize{8}{9}\selectfont\color{szary}WSYZ 2026Z · Grupa 07 · P1\par}
+\section{Model BPMN}
+Model jest w pliku \texttt{G07\_P1\_proces.bpmn} (rys. 1 i 2). Poziom główny ma \textbf{23 elementy} (wymóg: 12–25), cztery tory w basenie \textbf{BikeForge} i dwóch partnerów jako czarne skrzynki. Pętle XOR zaczynają się bramką scalającą, a ścieżki równoległe domyka bramka AND. Są też zdarzenia pośrednie: czasowe i wiadomości.
+
+\begin{center}
+\makebox[\linewidth][c]{\includegraphics[width=281mm,height=148mm,keepaspectratio]{G07_P1_rys3_1_BPMN.pdf}}
+
+\vspace{1mm}
+\figcap{1}{Diagram współpracy „Zaopatrzenie w komponenty” – poziom główny (linia kreskowana: wiadomości, kropkowana: dane) \hfill {\footnotesize\color{gray}\thepage}}
+\end{center}
+\end{landscape}
+
+\subsection{Opis przebiegu}
+\lead{Ścieżka główna (rys. 1)}
+\begin{enumerate}
+\item \textbf{Planowanie.} \textbf{Tygodniowy cykl zakupów} uruchamia zadanie \textbf{Pobierz zapotrzebowanie z MRP}, które tworzy \textbf{Dane do planu zamówień}. Zadanie \textbf{Wyznacz plan zamówień} uruchamia model MILP i tworzy \textbf{Plan zamówień i zapasów}. Potem następuje \textbf{Zatwierdź plan zamówień}.
+\item \textbf{Zamówienie.} Wieloinstancyjne zadanie \textbf{Wyślij zamówienie zakupu} wysyła wiadomość \textit{Zamówienie} i zapisuje zamówienie w \textbf{Odoo}. \textbf{Odbierz potwierdzenie zamówienia} czeka na wiadomość \textit{Potwierdzenie}.
+\item \textbf{Transport i termin.} Bramka \textbf{AND} uruchamia równolegle \textbf{Zamów transport} (\textit{Zlecenie transportu} do Przewoźnika) oraz \textbf{Zaktualizuj termin dostawy w Odoo}. Druga bramka AND łączy ścieżki.
+\item \textbf{Dostawa.} Zdarzenie \textbf{Dostawa otrzymana} (wiadomość \textit{Dostawa}) uruchamia podproces \textbf{Przyjmij dostawę}. Jego wynikiem jest \textbf{Dokument przyjęcia} i nowy stan w \textbf{Odoo}.
+\item \textbf{Płatność.} \textbf{Zweryfikuj fakturę} porównuje \textit{Fakturę} od Dostawcy z \textbf{Dokumentem przyjęcia} i danymi z Odoo. \textbf{Zapłać fakturę} wysyła \textit{Płatność}, a proces kończy się zdarzeniem \textbf{Faktura zapłacona}.
+\end{enumerate}
+
+\lead{Wyjątki}
+\begin{itemize}
+\item \textbf{Plan zatwierdzony? – Nie:} Dział zakupów koryguje dane wejściowe w ramach zadania Wyznacz plan zamówień i wyznacza plan ponownie.
+\item \textbf{3 dni bez potwierdzenia} (przerywające zdarzenie brzegowe): \textbf{Ponagl dostawcę} (\textit{Ponaglenie}, maks. 2 razy) i powrót do oczekiwania. Limitu i późniejszego przejęcia sprawy przez Kierownika zakupów diagram nie pokazuje.
+\item \textbf{Dostawa zgodna? – Nie} (podproces): \textbf{Zgłoś reklamację} (\textit{Reklamacja} do Dostawcy), oczekiwanie na zdarzenie \textbf{Dostawa zastępcza otrzymana} (\textit{Dostawa zastępcza} od Przewoźnika) i ponowna kontrola.
+\item \textbf{Faktura zgodna? – Nie:} \textbf{Wyjaśnij rozbieżność z dostawcą} i ponowna weryfikacja.
+\end{itemize}
+
+
+\begin{center}
+\includegraphics[width=96mm]{G07_P1_rys3_2_podproces.pdf}
+
+\figcap{2}{Podproces „Przyjmij dostawę”. Wiadomości \textit{Reklamacja} i \textit{Dostawa zastępcza} są na krawędzi podprocesu na rys. 1}
+\end{center}
+W podprocesie (rys. 2) Magazyn wykonuje kolejno \textbf{Sprawdź ilość} i \textbf{Sprawdź jakość}. Zgodną dostawę kończy zadanie \textbf{Zarejestruj przyjęcie w Odoo}. Niezgodna uruchamia reklamację opisaną w wyjątkach.
+
+\subsection{Obiekty danych}
+{\tab\begin{tabularx}{\textwidth}{|P{38mm}|P{48mm}|L|P{28mm}|}
+\hline
+\h \n{Obiekt danych} & \n{Tworzy (zadanie)} & \n{Używa (zadanie)} & \n{Wejście / wyjście modelu}\\\hline
+Dane do planu zamówień & Pobierz zapotrzebowanie z MRP & \textbf{Wyznacz plan zamówień} & \textbf{wejście}\\\hline
+Plan zamówień i zapasów & \textbf{Wyznacz plan zamówień} & Zatwierdź plan zamówień & \textbf{wyjście}\\\hline
+Zamówienie zakupu & Wyślij zamówienie zakupu & – & –\\\hline
+Dokument przyjęcia & Przyjmij dostawę (podproces) & Zweryfikuj fakturę & –\\\hline
+Faktura & – (wystawia Dostawca) & Zweryfikuj fakturę & –\\\hline
+Odoo (Zakupy, Magazyn, Faktury) – magazyn danych & zapis: Wyślij zamówienie zakupu, Zaktualizuj termin dostawy w Odoo, Przyjmij dostawę, Zapłać fakturę & odczyt: Zweryfikuj fakturę & –\\\hline
+\end{tabularx}}
+
+\vspace{2pt}
+Nazwy będą takie same w P2. \textbf{Wejście} zawiera zapotrzebowanie, zapasy, ceny, progi rabatu, czasy dostaw i pojemności, a \textbf{wyjście} – zamówienia u dostawców i zapasy na 12 tygodni.
+
+\textbf{Wiadomości.} Do Dostawcy: Zamówienie, Ponaglenie, Reklamacja, Płatność. Od Dostawcy: Potwierdzenie, Faktura. Do Przewoźnika: Zlecenie transportu. Od Przewoźnika: Dostawa, Dostawa zastępcza.
+
+\subsection{Sprawdzenie poprawności}
+\textbf{Validate} w Bizagi Modeler 4.3.0.008: oddawany model nie ma błędów ani ostrzeżeń. Symulacja poziomu 1 nie uruchamia się jednak na nim wprost, dlatego wykonaliśmy ją na kopii \texttt{G07\_P1\_symulacja.bpmn}. Kopia nie ma partnerów, wiadomości ani wieloinstancyjności. Start, zadania i zdarzenia wiadomości są w niej zwykłe, a przebieg procesu się nie zmienia.
+
+\textbf{Wynik poziomu 1} (100 instancji, bramki XOR domyślnie 50/50\,\%): start „Tygodniowy cykl zakupów” – \textbf{\instStart}, koniec „Faktura zapłacona” – \textbf{\instKoniec}; w podprocesie start 100, koniec 100. Zdarzenie „3 dni bez potwierdzenia” nie wystąpiło (0), więc test nie objął ścieżki ponaglenia.
+%---------------------------------------------------------------- 4
+\clearpage
+\section{KPI}
+Okres pomiaru to 12 tygodni, czyli horyzont modelu. KPI zakupów nie są dziś mierzone (Z). Wartości obecne są więc szacunkami zespołu na podstawie danych z załącznika \texttt{G07\_P1\_dane.md}.
+
+{\tab\begin{tabularx}{\textwidth}{|P{30mm}|L|P{14mm}|P{10mm}|P{34mm}|P{18mm}|}
+\hline
+\h \n{KPI [jednostka]} & \n{Definicja (wzór)} & \n{Wartość obecna} & \n{Cel} & \n{Źródło danych (docelowe)} & \n{Właściciel}\\\hline
+\textbf{K1} Koszt zaopatrzenia na rower [zł/rower] & (zakup − rabaty + transport + utrzymanie zapasu) / liczba zmontowanych rowerów & 900 & ≤ 840 & Odoo Zakupy, faktury przewoźnika, Odoo Magazyn (wycena) & Kierownik zakupów\\\hline
+\textbf{K2} Terminowość dostaw [\%] & (dostawy przyjęte w terminie potwierdzonym ± 1 dzień / wszystkie dostawy) · 100 & 85 & ≥ 95 & Odoo: termin w zamówieniu a data dokumentu przyjęcia & Kierownik zakupów\\\hline
+\textbf{K3} Rotacja zapasów [razy / 12 tyg.] & wartość zużycia komponentów / średnia wartość zapasu na koniec tygodnia & 3 & ≥ 4 & Odoo Magazyn (ruchy, wycena) & Kierownik magazynu\\\hline
+\end{tabularx}}
+
+\vspace{3pt}
+\begin{minipage}[t]{103mm}\vspace{0pt}
+\includegraphics[width=\linewidth]{G07_P1_rys4_1_K1.pdf}
+\figcap{3}{Skład K1, stan obecny [zł/rower]}
+\end{minipage}\hfill
+\begin{minipage}[t]{71mm}\vspace{0pt}
+{\small\textbf{Skład obecnego K1 [zł/rower]}, 162 rowery/tydz.\par}\vspace{1pt}
+{\tab\setlength{\tabcolsep}{2pt}\begin{tabularx}{\linewidth}{|X|X|P{15mm}|X|X|}
+\hline
+\h \n{Zakup} & \n{Rabaty} & \n{Transport} & \n{Zapas} & \n{Razem}\\\hline
+860 & −10 & 35 & 15 & \textbf{900}\\\hline
+\end{tabularx}}
+
+\vspace{2pt}
+Zakup to ok. 95\,\% kosztu (rys. 3). Obliczenia:
+\begin{itemize}
+\item \textbf{Zakup:} koszyk BOM u najszybszych dostawców (D1–D3) kosztuje 860 zł.
+\item \textbf{Transport:} 3 kursy/tydz. = 5 750 zł; 5 750 / 162 ≈ 35 zł.
+\item \textbf{Zapas:} ok. 4 tyg. (Z), czyli 4 · 860 · 0,45\,\% ≈ 15 zł oraz K3 = 12 / 4 = 3.
+\item \textbf{Rabaty:} zwykłe zamówienia (162 szt./tydz., koła: 324) nie osiągają progów. Sporadyczne duże dają ok. 1/3 z możliwych 32 zł (Z).
+\end{itemize}
+\end{minipage}
+
+\vspace{3pt}
+\textbf{K1 i K3 zależą od modelu P2.} K1 to funkcja celu podzielona przez liczbę rowerów, a K3 wynika z zapasu $s_{kt}$ (komponent $k$, tydzień $t$). Model może wybrać tańszych, wolniejszych dostawców (koszyk od 805 zł), łączyć kursy i planowo korzystać z rabatów. Cele K1 i K3 to szacunki, które zweryfikujemy w P2. \textbf{Przykład (szacunek):} zakupy tylko u D2 i D3 z rabatami, po 8 kursów na 12 tyg. i średnio 3 tyg. zapasu (K3 = 12 / 3 = 4) dają 841 − 31 + 17 + 11 = 838 zł/rower, czyli mniej niż 840 zł. \textbf{K2 zależy od procesu:} zdarzenia „3 dni bez potwierdzenia”, ponaglenia i aktualizacji terminu w Odoo. Wartości 85\,\% i 95\,\% to założenia (Z); dla porównania OTIF sprzedaży to 88\,\%, a jego cel 95\,\% (W3 sl. 12). K2 mierzy tylko termin, więc nie jest to OTIF.
+%---------------------------------------------------------------- 5
+\section{ArchiMate}
+Oba widoki są w pliku \texttt{G07\_P1\_architektura.archimate} (\textit{Motivation View} i \textit{Layered View}). Rys. 4 i 5 wygenerowano z tego pliku, a typ elementu podano w «».
+
+\begin{center}
+\includegraphics[height=\motH]{G07_P1_rys5_1_motywacja.pdf}
+
+\figcap{4}{Widok motywacji (linia ciągła: powiązanie, kreskowana: wpływ, kropkowana z trójkątem: realizacja)}
+\end{center}
+\begin{center}
+\includegraphics[height=\warH]{G07_P1_rys5_2_warstwowy.pdf}
+
+\figcap{5}{Widok warstwowy (kropka i grot: przypisanie, ciągła: obsługa, z trójkątem: realizacja, kropkowana: dostęp; grot przy danych: zapis, przy usłudze: odczyt, oba: odczyt i zapis)}
+\end{center}
+\lead{Widok motywacji (rys. 4)} Czynniki (koszty i ciągłość dostaw) wiążą się z Zarządem i Kierownikiem zakupów. Ocena mówi, że ręczne zamawianie traci rabaty i zawyża zapasy. Cel realizują trzy wyniki (cele K1–K3 z rozdz. 4) i zasada planowania z modelem. Zasadę realizuje wymaganie tygodniowego planu, a \textbf{to wymaganie realizuje proces}. Wymaganie wpływa dodatnio (+) na K1 i K3, proces na K2, a cel na oba czynniki.
+
+\lead{Widok warstwowy (rys. 5)} Do procesu przypisane są cztery role. Obsługują go trzy usługi Odoo (realizuje je Odoo ERP) i usługa optymalizacji (realizuje ją Model PuLP). Serwer Odoo obsługuje Odoo ERP, a Środowisko solvera obsługuje Model PuLP. Usługa optymalizacji \textbf{odczytuje} Dane do planu zamówień i \textbf{zapisuje} Plan zamówień i zapasów.
+
+\lead{Powiązanie z BPMN} Proces ma właściwość \texttt{Plik BPMN = G07\_P1\_proces.bpmn}. Role odpowiadają torom, a pięć obiektów danych ma te same nazwy co w pkt 3.2. Usługa optymalizacji wspiera zadanie Wyznacz plan zamówień, a usługi Odoo odpowiadają modułom z nazwy magazynu danych.
+
+\lead{Walidacja} Validate Model w Archi nie wykazał błędów („Everything is OK”). Oddawany plik różni się od sprawdzonej wersji tylko układem widoku warstwowego i zapisem dwóch nazw. Elementy i relacje są te same.
+%---------------------------------------------------------------- 6
+\section{Założenia i pytania otwarte}
+\lead{Założenia}
+\begin{enumerate}
+\item Diagram opisuje jedno zamówienie u jednego dostawcy. Wspólne są tylko plan i wieloinstancyjna wysyłka, a dalszy przebieg pozostałych zamówień jest taki sam.
+\item FCA: transport organizuje i opłaca BikeForge. Wyjątek: transport dostawy zastępczej po reklamacji zleca i opłaca Dostawca. Ponaglenie wysyłamy najwyżej 2 razy.
+\item Plan montażu to 162 rowery/tydz. (700/mies. : 4,33; W3 sl. 12). BOM z W1 (rama, 2 koła, napęd) uzupełniają hamulce i siodło z opisu projektu.
+\item Z wykładu (W1 sl. 18) pochodzi tylko czas dostawy ramy (3 tyg.). Ceny, pozostałe czasy, pojemności, dostawcy i koszty kursów to założenia, a odległości są z mapy (załącznik \texttt{G07\_P1\_dane.md}). Szybszy dostawca jest droższy.
+\item Rabat liczymy od całej ilości, gdy zamówienie komponentu u dostawcy w danym tygodniu osiąga próg.
+\item Utrzymanie zapasu kosztuje 0,45\,\% wartości tygodniowo (≈ 23\,\%/rok). Koszt kursu jest stały dla dostawcy, niezależnie od ładunku. Braki komponentów są niedozwolone.
+\end{enumerate}
+\lead{Pytania otwarte}
+\begin{enumerate}
+\item Wartości obecne KPI to szacunki (rozbicie K1 w rozdz. 4), bo KPI zakupów nie są dziś mierzone. Czy to wystarczy?
+\item Przyjęliśmy stały plan montażu, 162 rowery/tydz. Czy w P2 uwzględnić sezonowość z W5 (np. wiosnę z nadgodzinami)?
+\item Próg rabatu zależy u nas od ilości komponentu w zamówieniu. Czy powinien zależeć od wartości całego zamówienia?
+\item Koszt kursu jest stały dla dostawcy, bez limitu ładowności auta. Czy dodać ten limit w P2?
+\end{enumerate}
+\lead{Użycie AI} \input{nota_ai}
+%---------------------------------------------------------------- tabele końcowe
+\section*{Podział pracy}
+\input{wklad}
+\section*{Załączniki (pliki)}
+\begin{itemize}
+\item \texttt{G07\_P1\_proces.bpmn} – model BPMN z podprocesem
+\item \texttt{G07\_P1\_symulacja.bpmn} – kopia modelu do symulacji poziomu 1 (pkt 3.3)
+\item \texttt{G07\_P1\_architektura.archimate} – model ArchiMate z dwoma widokami
+\item \texttt{G07\_P1\_dane.md} – dane, źródła i założenia
+\end{itemize}
+\end{document}
