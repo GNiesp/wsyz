@@ -28,8 +28,8 @@ Zapasy startowe, bezpieczeństwa i końcowe wynoszą:
 - **Rabaty:** $-(200 \cdot 360 \cdot 0{,}04 + 486 \cdot 95 \cdot 0{,}03) = -(2\,880{,}00 + 1\,385{,}10) = \mathbf{-4\,265{,}10\text{ zł}}$
 - **Transport (3 kursy):** D2 w tyg. 3 ($1\,950$) + D1 w tyg. 3 ($1\,700$) + wspólny kurs D1 w tyg. 4 ($1\,700$) $= \mathbf{5\,350{,}00\text{ zł}}$
 - **Zapas:** stany końcowe ramy $(324, 162, 200, 162)$ (suma $848$) i koła $(648, 324, 162, 324)$ (suma $1\,458$):
-  $$0{,}0045 \cdot (360 \cdot 848 + 95 \cdot 1\,458) = 0{,}0045 \cdot 443\,790 = \mathbf{1\,997{,}055 \approx 1\,997{,}06\text{ zł}}$$
-- **Razem:** $176\,340{,}00 - 4\,265{,}10 + 5\,350{,}00 + 1\,997{,}06 = \mathbf{179\,421{,}96\text{ zł}}$.
+  $$0{,}0045 \cdot (360 \cdot 848 + 95 \cdot 1\,458) = 0{,}0045 \cdot 443\,790 = \mathbf{1\,997{,}055 \approx 1\,997{,}05\text{ zł}}$$
+- **Razem:** $176\,340{,}00 - 4\,265{,}10 + 5\,350{,}00 + 1\,997{,}055 = \mathbf{179\,421{,}955 \approx 179\,421{,}95\text{ zł}}$.
 
 ## 5.3. Zestawienie planu optymalnego małej instancji
 
@@ -47,7 +47,7 @@ Zapasy startowe, bezpieczeństwa i końcowe wynoszą:
 | 3 | 200 | 162 | 297,2 | 2 500 |
 | 4 | 162 | 324 | 356,4 | 2 500 |
 
-Weryfikacja analityczna (w tym pełny przegląd dopuszczalnych kombinacji całkowitych) potwierdza, że rozwiązanie **179 421,96 zł** jest globalnym optimum małej instancji.
+**Porównanie z wynikiem solvera (`G07_P2_wyniki_mala.xlsx`, `G07_P2_log_mala.txt`):** uruchomienie `G07_P2_model.py` (HiGHS 1.16.1, 40 zmiennych: 8 ciągłych, 12 całkowitych, 20 binarnych; 58 ograniczeń) zwraca status **Optimal** w czasie `< 0,1 s` z luką **0 %** i identycznym planem zamówień, kursów, zapasów oraz kosztem **179 421,95 zł** (wszystkie składniki zgodne z rachunkiem ręcznym co do grosza; `kontrola ograniczeń: OK`).
 
 ## 5.4. Kontrola ograniczeń (mała i pełna instancja)
 
@@ -60,4 +60,4 @@ Skrypt `G07_P2_model.py` zawiera niezależną funkcję `sprawdz()`, która po ro
 | III. Warunki dostawców (5)–(6) | $m_k \le q \le C_{dk} a_{dt}$ | OK (124–486 szt.) | OK (wszystkie 36 zamówień) |
 | IV. Rabat progowy (7)–(8) | $r=1 \Rightarrow q \ge P_k$, jedna cena | OK (200 ≥ 200, 486 ≥ 400) | OK (36/36 zamówień ≥ próg) |
 | V. Transport (9) | Każda dostawa ma aktywny kurs $z_{d,t+L}$ | OK (3 kursy, 1 wspólny) | OK (23 kursy) |
-| Spójność funkcji celu | Koszt z kontroli = wartość celu solvera | OK (179 421,96 zł) | OK (1 605 054,48 zł) |
+| Spójność funkcji celu | Koszt z kontroli = wartość celu solvera | OK (179 421,95 zł) | OK (1 605 054,48 zł) |
