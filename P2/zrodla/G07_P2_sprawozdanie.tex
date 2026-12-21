@@ -1,0 +1,350 @@
+% Sprawozdanie P2 – model optymalizacyjny (MILP)
+% Styl zgodny z szablonem P1 (Carlito/Caladea, kolory #0F3D3E i #8A5A0F).
+% Kompilacja z katalogu P2/zrodla/: xelatex G07_P2_sprawozdanie.tex (lub lualatex)
+\documentclass[9.5pt,a4paper]{extarticle}
+\usepackage{fontspec,polyglossia}
+\setmainlanguage{polish}
+\setmainfont{Carlito}[Path=../../P1/zrodla/fonty/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\newfontfamily\hfont{Caladea}[Path=../../P1/zrodla/fonty/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold]
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage[margin=16mm,top=15mm,bottom=14mm,headheight=10pt,headsep=3.5mm,footskip=7mm]{geometry}
+\usepackage{graphicx,tabularx,enumitem,titlesec,array,multirow,microtype,fancyhdr}
+\usepackage[hidelinks,pdftitle={G07 P2 – Model optymalizacyjny zaopatrzenia},pdfauthor={Grupa G07}]{hyperref}
+\graphicspath{{../rysunki/}}
+\input{../../P1/zrodla/dane_zespolu}
+
+% Kolory z szablonu P1
+\definecolor{tyt}{HTML}{0F3D3E}
+\definecolor{zl}{HTML}{8A5A0F}
+\definecolor{txt}{HTML}{1C2B2D}
+\definecolor{szary}{HTML}{6B7B7C}
+
+\titleformat{\section}{\color{tyt}\hfont\fontsize{13}{15}\selectfont\bfseries}{\thesection.}{.35em}{}
+\titlespacing*{\section}{0pt}{6pt}{2.5pt}
+\titleformat{\subsection}{\color{zl}\hfont\fontsize{10.5}{12}\selectfont\bfseries}{\thesubsection.}{.35em}{}
+\titlespacing*{\subsection}{0pt}{4.5pt}{1.5pt}
+\newcommand{\lead}[1]{\textbf{#1.}\enspace}
+\setlength{\parindent}{0pt}\setlength{\parskip}{2.5pt}
+\setlist{nosep,leftmargin=1.4em,topsep=1pt}
+\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{3.8pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\h}{\rowcolor{tyt}}
+\newcommand{\n}[1]{\textcolor{white}{\textbf{#1}}}
+\newcommand{\tab}{\fontsize{8.5}{10}\selectfont\color{txt}}
+\newcommand{\figcap}[2]{{\footnotesize\textbf{Rys. #1.} #2\par}}
+
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[R]{\fontsize{8}{9}\selectfont\color{szary}WSYZ 2026Z · Grupa 07 · P2}
+\fancyfoot[R]{\fontsize{8}{9}\selectfont\color{szary}\thepage}
+\emergencystretch=2em
+
+\begin{document}
+%---------------------------------------------------------------- Strona tytułowa (kompaktowa jak w P1)
+{\color{zl}\fontsize{9}{11}\selectfont\bfseries WSYZ 2026Z · PROJEKT BIKEFORGE\par}
+{\color{tyt}\hfont\fontsize{19}{22}\selectfont\bfseries Sprawozdanie P2 – model optymalizacyjny\par}
+\vspace{1.5mm}
+{\tab\begin{tabularx}{\textwidth}{|P{58mm}|L|}
+\hline
+\h \n{Pole} & \n{Wartość}\\\hline
+Numer grupy & G07\\\hline
+Wylosowany projekt (nr i nazwa) & 1 – Zaopatrzenie w komponenty (procure-to-pay)\\\hline
+Zakres & pełny (instancja $4 \times 5 \times 12$ + mała instancja weryfikacyjna $2 \times 2 \times 4$)\\\hline
+Data oddania & 21.12.2026\\\hline
+Wersja & 1.0\\\hline
+\end{tabularx}
+
+\vspace{1.5mm}
+\begin{tabularx}{\textwidth}{|P{50mm}|P{30mm}|P{16mm}|L|}
+\hline
+\h \n{Imię i nazwisko} & \n{Nr albumu} & \n{Rola} & \n{E-mail}\\\hline
+\osA & \albA & A & \mailA\\\hline
+\osB & \albB & B & \mailB\\\hline
+\osC & \albC & C & \mailC\\\hline
+\end{tabularx}}
+
+%---------------------------------------------------------------- 1. Problem decyzyjny
+\section{Problem decyzyjny i miejsce modelu w procesie}
+
+\lead{Kontekst i podmiot decyzyjny} BikeForge produkuje seryjnie rowery (plan montażu \textbf{162 rowery/tydz.}, tj. 700 rowerów/mies., W3 sl. 12) i kupuje pięć grup komponentów (ramy, koła, napędy, hamulce, siodła) u czterech dostawców (D1–D4) na warunkach \textbf{FCA} (transport organizuje i opłaca BikeForge). Dotychczasowe zamawianie doraźne (ad hoc) u najszybszych dostawców prowadzi do wysokich cen zakupu, utraty rabatów progowych, rozdrobnionych kursów oraz stałego zapasu „na wszelki wypadek” (W1 sl. 16). Decydentem jest \textbf{Kierownik zakupów} (właściciel procesu \textit{Zaopatrzenie w komponenty}, obszar 4.2 na mapie procesów BikeForge, W3 sl. 9), podejmujący decyzje \textbf{co tydzień} w kroczącym horyzoncie \textbf{12 tygodni}.
+
+\lead{Zakres decyzji i cel} Model wspiera trzy powiązane decyzje: (1) ile sztuk każdego komponentu zamówić u którego dostawcy i w którym tygodniu (przy czasach dostaw 1–3 tyg., MOQ i pojemnościach dostawców); (2) czy przekroczyć próg rabatu (decyzja binarna) oraz kiedy zamawiać kursy FCA, łącząc komponenty od tego samego dostawcy; (3) jaki poziom zapasu utrzymywać na koniec tygodnia (powyżej zapasu bezpieczeństwa, w limicie magazynu 2\,500\,j.m. i bez wyprzedaży magazynu na koniec horyzontu). Celem jest \textbf{minimalizacja łącznego kosztu zaopatrzenia} (zakup brutto $-$ rabaty $+$ transport $+$ zapas), co przekłada się na cele KPI z P1: \textbf{K1 $\le$ 840\,zł/rower} oraz \textbf{K3 $\ge$ 4\,razy/12\,tyg.}
+
+\lead{Miejsce modelu w procesie BPMN} Model MILP osadzono w torze \textit{Dział zakupów} procesu \texttt{G07\_P1\_proces.bpmn}:
+
+{\tab\begin{tabularx}{\textwidth}{|P{38mm}|L|P{38mm}|}
+\hline
+\h \n{Element procesu (P1)} & \n{Rola w etapie P2} & \n{Plik / artefakt}\\\hline
+Tygodniowy cykl zakupów & Zdarzenie czasowe inicjujące pobranie danych MRP (Planowanie produkcji) & –\\\hline
+Dane do planu zamówień & Obiekt danych (\textbf{WEJŚCIE}): plan montażu, BOM, stany, cenniki, progi, czasy, pojemności & \texttt{G07\_P2\_dane.xlsx}\\\hline
+\textbf{Wyznacz plan zamówień} & Zadanie uruchamiające solver MILP (PuLP + HiGHS) w torze Dział zakupów & \texttt{G07\_P2\_model.py}\\\hline
+Plan zamówień i zapasów & Obiekt danych (\textbf{WYJŚCIE}): harmonogram zamówień, kursów i zapasów na 12 tyg. & \texttt{G07\_P2\_wyniki.xlsx}\\\hline
+Zatwierdź plan zamówień & Weryfikacja wyniku (bramka XOR „Plan zatwierdzony?”); przy „Nie” korekta danych i ponowny przebieg & –\\\hline
+\end{tabularx}}
+
+Rozdzielenie kodu modelu od pliku danych umożliwia cotygodniową aktualizację danych z Odoo oraz uruchamianie scenariuszy wrażliwości i zakłóceń (P2, P3) bez modyfikacji programu.
+
+%---------------------------------------------------------------- 2. Specyfikacja modelu
+\section{Specyfikacja modelu}
+Model wyznacza plan zamówień w horyzoncie $N$ tygodni jako zadanie programowania całkowitoliczbowego mieszanego (MILP). Zapis jest niezależny od danych — wszystkie wartości liczbowe znajdują się w pliku \texttt{G07\_P2\_dane.xlsx}.
+
+\subsection{Zbiory i parametry}
+{\tab\begin{tabularx}{\textwidth}{|P{22mm}|L|P{20mm}|L|P{18mm}|}
+\hline
+\h \n{Zbiór} & \n{Znaczenie} & \n{Parametr} & \n{Znaczenie} & \n{Jednostka}\\\hline
+$D$ & dostawcy, indeks $d$ & $B_t$ & plan montażu w tygodniu $t$ & rowery/tydz.\\\hline
+$K$ & komponenty, indeks $k$ & $b_k$ & liczba sztuk komponentu na rower (BOM) & szt./rower\\\hline
+$T = \{1,\dots,N\}$ & tygodnie, indeks $t$ & $c_{dk}$ & cena komponentu $k$ u dostawcy $d$ & zł/szt.\\\hline
+$O \subseteq D \times K$ & oferta: pary $(d,k)$ możliwe do zakupu & $\rho_k,\ P_k$ & rabat (od całej ilości) i próg rabatu & –, szt./zam.\\\hline
+\multicolumn{2}{|P{68mm}|}{$A = \{(d,k,t): (d,k)\in O,\ t\in T,\ t+L_{dk}\le N\}$ — możliwe zamówienia docierające w horyzoncie} & $m_k,\ L_{dk}$ & minimalna wielkość zamówienia (MOQ), czas dostawy & szt., tyg.\\\hline
+\multicolumn{2}{|P{68mm}|}{\textit{Pozostałe parametry:}} & $C_{dk},\ a_{dt}$ & pojemność dostawcy; dostępność w tyg. $t$ & szt./tydz., 0/1\\\hline
+\multicolumn{2}{|P{68mm}|}{$s^0_k,\ s^{min}_k,\ s^N_k$ [szt.] — zapas pocz., bezp. i końcowy} & $f_d,\ h$ & koszt kursu FCA; stopa utrzymania zapasu & zł/kurs, 1/tydz.\\\hline
+\multicolumn{2}{|P{68mm}|}{$g_{kt}$ [szt.] — dostawy w drodze z wcześniejszych zam.} & $w_k,\ v_k,\ W$ & wycena zapasu; objętość sztuki; pojemność mag. & zł/szt., j.m./szt., j.m.\\\hline
+\end{tabularx}}
+
+\subsection{Zmienne decyzyjne}
+{\tab\begin{tabularx}{\textwidth}{|P{18mm}|L|P{34mm}|}
+\hline
+\h \n{Zmienna} & \n{Znaczenie} & \n{Typ, jednostka}\\\hline
+$x_{dkt},\ x^r_{dkt}$ & ilość zamówiona w tyg. $t$ u dostawcy $d$ po cenie zwykłej ($x$) lub z rabatem ($x^r$) & całkowite $\ge 0$, szt.\\\hline
+$y_{dkt},\ r_{dkt}$ & 1, gdy składamy zamówienie bez rabatu ($y$) albo z rabatem ($r$) & binarne $\in \{0,1\}$\\\hline
+$z_{dt}$ & 1, gdy w tygodniu $t$ przyjeżdża kurs przewoźnika od dostawcy $d$ & binarna $\in \{0,1\}$\\\hline
+$s_{kt}$ & zapas komponentu $k$ na koniec tygodnia $t$ (z bilansu (1) przyjmuje wartości całkowite) & ciągła $\ge 0$, szt.\\\hline
+\end{tabularx}}
+
+\subsection{Funkcja celu i grupy ograniczeń}
+Minimalizujemy łączny koszt zaopatrzenia w horyzoncie [zł] (podzielony przez $\sum_t B_t$ daje KPI \textbf{K1} [zł/rower]):
+\vspace{-2pt}
+\[\min\ \underbrace{\sum_{(d,k,t)\in A} c_{dk}(x_{dkt}+x^r_{dkt})}_{\text{zakup brutto}}
+-\underbrace{\sum_{(d,k,t)\in A} \rho_k c_{dk} x^r_{dkt}}_{\text{rabaty progowe}}
++\underbrace{\sum_{d\in D}\sum_{t\in T} f_d z_{dt}}_{\text{transport FCA}}
++\underbrace{\sum_{k\in K}\sum_{t\in T} h w_k s_{kt}}_{\text{utrzymanie zapasu}}\]
+\vspace{-4pt}
+
+\lead{Grupa I. Zapas i ciągłość montażu}
+\vspace{-5pt}
+\begin{align}
+s_{kt} &= s_{k,t-1} + g_{kt} + \sum_{d:\,(d,k,t-L_{dk})\in A}(x_{dk,t-L_{dk}} + x^r_{dk,t-L_{dk}}) - b_k B_t && \forall k,t,\quad s_{k0}=s^0_k \tag{1}\\
+s_{kt} &\ge s^{min}_k && \forall k,t \tag{2}\\
+s_{kN} &\ge s^N_k && \forall k \tag{3}
+\end{align}
+\vspace{-7pt}
+\textit{Komentarz:} (1) bilansuje stany magazynu z opóźnieniem $L_{dk}$; (2) wyklucza braki (zapas bezpieczeństwa); (3) zapobiega pozornemu obniżaniu kosztu przez wyprzedanie magazynu na koniec horyzontu.
+
+\lead{Grupa II. Magazyn}
+\vspace{-6pt}
+\begin{equation}
+\sum_{k\in K} v_k s_{kt} \le W \qquad \forall t \tag{4}
+\end{equation}
+\vspace{-7pt}
+\textit{Komentarz:} (4) zapewnia, że łączna objętość zapasów na koniec tygodnia mieści się w pojemności magazynu $W$.
+
+\lead{Grupa III. Warunki dostawców}
+\vspace{-5pt}
+\begin{align}
+x_{dkt} &\ge m_k y_{dkt} && \forall (d,k,t)\in A \tag{5}\\
+x_{dkt} &\le C_{dk} a_{dt} y_{dkt}, \qquad x^r_{dkt} \le C_{dk} a_{dt} r_{dkt} && \forall (d,k,t)\in A \tag{6}
+\end{align}
+\vspace{-7pt}
+\textit{Komentarz:} (5) wymusza minimalną partię MOQ; (6) ogranicza zamówienie do tygodniowej pojemności dostawcy (0 przy niedostępności $a_{dt}=0$).
+
+\lead{Grupa IV. Rabat progowy}
+\vspace{-5pt}
+\begin{align}
+x^r_{dkt} &\ge \max(P_k, m_k)\,r_{dkt} && \forall (d,k,t)\in A \tag{7}\\
+y_{dkt} + r_{dkt} &\le 1 && \forall (d,k,t)\in A \tag{8}
+\end{align}
+\vspace{-7pt}
+\textit{Komentarz:} (7) uruchamia cenę rabatową dopiero od progu $P_k$; (8) wymusza jedną cenę dla całego zamówienia (rozbicie na $x, x^r$ zachowuje liniowość modelu).
+
+\lead{Grupa V. Transport}
+\vspace{-6pt}
+\begin{equation}
+y_{dkt} + r_{dkt} \le z_{d,\,t+L_{dk}} \qquad \forall (d,k,t)\in A \tag{9}
+\end{equation}
+\vspace{-7pt}
+\textit{Komentarz:} (9) uruchamia kurs w tygodniu przyjazdu; jeden kurs zabiera wszystkie komponenty docierające od dostawcy $d$ w tym samym tygodniu, premiując konsolidację.
+
+\lead{Założenia modelu} (1) Próg rabatu dotyczy ilości jednego komponentu w zamówieniu. (2) Dostawa dociera na początku tygodnia $t+L_{dk}$ i jest dostępna dla montażu w tym tygodniu. (3) W instancji bazowej $s^N_k = s^0_k$ (brak wyprzedaży magazynu). (4) Zapas wyceniamy po stałej cenie najszybszego dostawcy (spójnie z P1). (5) Pojemność $W$ sprawdzana jest na koniec tygodnia. (6) Koszt kursu jest stały, bez limitu ładowności; popyt i czasy dostaw są pewne.
+
+%---------------------------------------------------------------- 3. Dane i ich źródła
+\section{Dane i ich źródła}
+Wszystkie parametry zapisano w osobnym pliku \texttt{G07\_P2\_dane.xlsx} (7 arkuszy wejściowych + arkusz \texttt{opis}). Oznaczenia źródeł (spójne z P1): \textbf{W1–W5} – wykład (sl. = slajd), \textbf{M} – odległość z mapy (przybliżona), \textbf{Z} – założenie zespołu.
+
+\lead{Parametry globalne i dostawcy (FCA)} Horyzont $N = 12$\,tyg. (opis proj. 1); stały plan montażu $B_t = 162$\,rowery/tydz. ($700/4{,}33$; W3 sl. 12); stopa utrzymania zapasu $h = 0{,}45\,\%$/tydz. ($\approx 23\,\%$/rok, Z); pojemność magazynu $W = 2\,500$\,j.m. (Z); dostępność $a_{dt} = 1$ oraz dostawy w drodze $g_{kt} = 0$ (Z). Koszt kursu FCA przyjęto jako $f_d = 2\cdot\text{odległość}\cdot 2{,}5\,\text{zł/km} + 200\,\text{zł}$ (Z):
+
+{\tab\begin{tabularx}{\textwidth}{|P{16mm}|L|P{24mm}|P{26mm}|P{20mm}|L|}
+\hline
+\h \n{Dost.} & \n{Miasto (Z)} & \n{Odl. od W-wy (M)} & \n{Koszt $f_d$ [zł] (Z)} & \n{Oferta $O$} & \n{Uzupełnienia w P2 (Z)}\\\hline
+D1 & Bydgoszcz & 300 km & 1 700 & rama, koło & \multirow{4}{=}{Wszystkie liczby z \texttt{G07\_P1\_dane.md} bez zmian; dodano $s^N_k = s^0_k$, $a_{dt}=1$, $g_{kt}=0$.}\\\cline{1-5}
+D2 & Wrocław & 350 km & 1 950 & rama, ham., siodło & \\\cline{1-5}
+D3 & Ostrawa (CZ) & 380 km & 2 100 & koło, nap., siodło & \\\cline{1-5}
+D4 & Berlin (DE) & 575 km & 3 075 & napęd, hamulce & \\\hline
+\end{tabularx}}
+\vspace{-2pt}
+
+\subsection{Komponenty, rabaty, zapasy oraz oferta dostawców}
+{\tab\begin{tabularx}{\textwidth}{|P{15mm}|r|r|r|r|r|r|r|r|L|}
+\hline
+\h \n{Komp.} & \n{$b_k$} & \n{$w_k$ [zł]} & \n{$v_k$ [j.m.]} & \n{$m_k$} & \n{$P_k$} & \n{$\rho_k$} & \n{$s^0_k=s^N_k$} & \n{$s^{min}_k$} & \n{Źródło}\\\hline
+rama & 1 & 360 & 1,0 & 50 & 200 & 4\,\% & 648 & 162 & BOM: W1 sl. 18; reszta: Z\\\hline
+koło & 2 & 95 & 0,6 & 100 & 400 & 3\,\% & 1 296 & 162 & BOM: W1 sl. 18; reszta: Z\\\hline
+napęd & 1 & 185 & 0,3 & 50 & 200 & 4\,\% & 648 & 162 & BOM: W1 sl. 18; reszta: Z\\\hline
+hamulce & 1 & 85 & 0,1 & 50 & 300 & 3\,\% & 648 & 81 & komp.: opis proj. 1; reszta: Z\\\hline
+siodło & 1 & 40 & 0,2 & 50 & 300 & 5\,\% & 648 & 81 & komp.: opis proj. 1; reszta: Z\\\hline
+\end{tabularx}}
+
+\vspace{2pt}
+Oferta $O$ obejmuje 10 par $(d,k)$ — dla każdego komponentu szybszy dostawca jest droższy (wszystkie wartości Z, z wyjątkiem czasu dostawy ramy u D1 = 3\,tyg. wg W1 sl. 18):
+
+{\tab\begin{tabularx}{\textwidth}{|P{18mm}|L|L|L|L|}
+\hline
+\h \n{Komponent} & \n{D1: cena / $L$ / $C$} & \n{D2: cena / $L$ / $C$} & \n{D3: cena / $L$ / $C$} & \n{D4: cena / $L$ / $C$}\\\hline
+rama & 345 zł / 3 tyg. / 150 & 360 zł / 2 tyg. / 250 & – & –\\\hline
+koło & 95 zł / 1 tydz. / 500 & – & 88 zł / 2 tyg. / 500 & –\\\hline
+napęd & – & – & 185 zł / 2 tyg. / 300 & 170 zł / 3 tyg. / 250\\\hline
+hamulce & – & 85 zł / 1 tydz. / 350 & – & 78 zł / 2 tyg. / 350\\\hline
+siodło & – & 40 zł / 1 tydz. / 350 & 35 zł / 2 tyg. / 400 & –\\\hline
+\end{tabularx}}
+
+Pojemność D1 dla ramy (150\,szt./tydz.) jest mniejsza niż zużycie tygodniowe (162\,szt.) oraz próg rabatu (200\,szt.), dlatego rabat 4\,\% na ramę można uzyskać wyłącznie u D2.
+
+%---------------------------------------------------------------- 4. Raport z rozwiązania
+\section{Raport z rozwiązania i porównanie z rozwiązaniem odniesienia}
+Model zaimplementowano w \texttt{G07\_P2\_model.py} (Python, PuLP 4.3.1, darmowy solver \textbf{HiGHS 1.16.1}). Rozmiar instancji bazowej: \textbf{512 zmiennych} (60 ciągłych, 202 całkowite, 250 binarnych) oraz \textbf{743 ograniczenia} (po presolve: 542 wiersze, 473 kolumny). Solver znalazł rozwiązanie \textbf{Optimal} z luką optymalności \textbf{0,00\,\%} w czasie \textbf{7,99\,s} (317 węzłów B\&B, 29\,283 iteracji LP; pełny log: \texttt{G07\_P2\_log.txt}). Niezależna kontrola ograniczeń \texttt{sprawdz()} zakończyła się statusem \textbf{OK}.
+
+\subsection{Optymalny koszt i harmonogram zamówień}
+Dla 12 tygodni ($12 \times 162 = 1\,944$ rowery) optymalny koszt wynosi \textbf{1\,605\,054,48\,zł}, tj. \textbf{K1 = 825,65\,zł/rower} i \textbf{K3 = 5,81/12\,tyg.}: zakup brutto 1\,595\,136,00\,zł (820,54\,zł/row., 99,38\,\%), rabaty $-$59\,548,08\,zł ($-$30,63\,zł/row., $-$3,71\,\%), transport 53\,925,00\,zł (27,74\,zł/row., 3,36\,\%, 23 kursy) i zapas 15\,541,56\,zł (7,99\,zł/row., 0,97\,\%).
+
+Wszystkie \textbf{36 niezerowych zamówień} (każde z rabatem $r=1$) przedstawia tabela poniżej (tygodnie zamówienia $t=1\dots 10$; tygodnie 11–12 nie zawierają zamówień, bo dostawy nie dotarłyby przed końcem horyzontu; \textbf{D1 nie jest używany}):
+
+{\tab\setlength{\tabcolsep}{2.8pt}\begin{tabularx}{\textwidth}{|P{22mm}|r|r|r|r|r|r|r|r|r|r|r|r|}
+\hline
+\h \n{Dost. / komp.} & \n{t1} & \n{t2} & \n{t3} & \n{t4} & \n{t5} & \n{t6} & \n{t7} & \n{t8} & \n{t9} & \n{t10} & \n{Razem [szt.]} & \n{Kursy}\\\hline
+D2 / rama & – & 236 & 250 & – & 208 & 250 & 250 & 250 & 250 & 250 & 1 944 & 8\\\hline
+D3 / koło & – & 486 & – & 402 & 500 & 500 & 500 & 500 & 500 & 500 & 3 888 & \multirow{3}{*}{8 (wsp.)}\\\cline{1-12}
+D3 / siodło & – & 300 & – & 300 & – & 300 & – & 300 & 344 & 400 & 1 944 & \\\cline{1-12}
+D3 / napęd & – & – & – & – & – & – & – & – & – & 200 & 200 & \\\hline
+D4 / napęd & 244 & 250 & – & 250 & 250 & – & 250 & 250 & 250 & – & 1 744 & \multirow{2}{*}{7 (wsp.)}\\\cline{1-12}
+D4 / hamulce & – & 300 & 300 & – & – & 300 & – & 344 & 350 & 350 & 1 944 & \\\hline
+\end{tabularx}}
+\vspace{1pt}
+Model skonsolidował 36 zamówień w \textbf{23 kursy FCA}: D2 (8 kursów, same ramy), D3 (8 kursów wspólnych: koła, siodła i 1 partia 200 napędów w tyg. 10) oraz D4 (7 kursów wspólnych: napędy i hamulce). W tygodniach 1–3 montaż zużywa zapas początkowy (pierwsze dostawy w tyg. 4), a w tyg. 12 magazyn osiąga maksimum 1\,814,4\,j.m. (72,6\,\% z 2\,500\,j.m.).
+
+\subsection{Porównanie z rozwiązaniem odniesienia (baseline)}
+Jako dopuszczalne rozwiązanie odniesienia przyjęto \textbf{regułę prostą}: zamawianie co tydzień u najszybszego dostawcy (D2: rama, hamulce, siodło; D1: koło; D3: napęd) w równych partiach rozłożonych na dostępne tygodnie $t=1\dots 12-L_{dk}$. Reguła spełnia ograniczenia (1)–(9), lecz nie osiąga progów rabatu i wymaga 32 kursów. Dla spójności z P1 zestawiono też stan stacjonarny (4\,tyg. zapasu, 3 kursy/tydz., bez rabatów: 910,97\,zł/row.; w P1 przyjęto 900\,zł/row. z szacunkowymi rabatami $-$10\,zł/row.).
+
+{\tab\begin{tabularx}{\textwidth}{|L|r|r|r|r|}
+\hline
+\h \n{Wskaźnik} & \n{Reguła prosta} & \n{Stan stacj. (bez rab.)} & \n{Model MILP} & \n{MILP vs reguła prosta}\\\hline
+Zakup brutto [zł] & 1 671 840,00 & 1 671 840,00 & 1 595 136,00 & $-$76 704,00\\\hline
+Rabaty progowe [zł] & 0,00 & 0,00 & $-$59 548,08 & $-$59 548,08\\\hline
+Transport FCA [zł] & 61 150,00 & 69 000,00 & 53 925,00 & $-$7 225,00\\\hline
+Utrzymanie zapasu [zł] & 23 990,24 & 30 093,12 & 15 541,56 & $-$8 448,68\\\hline
+\textbf{Koszt całkowity [zł]} & \textbf{1 756 980,24} & \textbf{1 770 933,12} & \textbf{1 605 054,48} & \textbf{$-$151 925,76 ($-$8,65\,\%)}\\\hline
+\textbf{K1 [zł/rower]} & \textbf{903,80} & \textbf{910,97} & \textbf{825,65} & \textbf{$-$78,15 ($-$8,65\,\%)}\\\hline
+\textbf{K3 [razy / 12 tyg.]} / Kursy & 3,76 / 32 & 3,00 / 36 & \textbf{5,81 / 23} & +2,05 (+54,5\,\%) / $-$9\\\hline
+\end{tabularx}}
+
+\begin{center}
+\includegraphics[width=0.96\textwidth]{G07_P2_rys4_1_koszty.pdf}
+
+\figcap{1}{Porównanie składników K1 (reguła prosta vs model MILP) oraz łącznego kosztu K1 na tle celu z etapu P1 ($\le 840$\,zł/rower)}
+\end{center}
+Głównymi źródłami oszczędności \textbf{151\,926\,zł} (\textbf{$-$8,65\,\%}, rys. 1) są wybór tańszych dostawców ($-$76,7\,tys.\,zł) i pełne wykorzystanie rabatów ($-$59,5\,tys.\,zł), wsparte redukcją kursów z 32 do 23 ($-$7,2\,tys.\,zł) oraz niższym zapasem ($-$8,4\,tys.\,zł).
+
+%---------------------------------------------------------------- 5. Weryfikacja
+\section{Weryfikacja modelu na małej instancji i kontrola ograniczeń}
+W celu potwierdzenia zgodności kodu ze specyfikacją z rozdz. 2 utworzono małą instancję \texttt{G07\_P2\_dane\_mala.xlsx}: 2 dostawców (D1, D2), 2 komponenty (rama, koło) i 4 tygodnie ($B_t = 162$, łącznie 648 rowerów; parametry cenowe, czasy, pojemności i rabaty jak w bazie; zapasy startowe/bezp./końcowe: rama 486/162/162, koło 972/162/324). Zbiór $A$ zawiera jedynie 6 możliwych zamówień: D1/rama ($t=1$), D2/rama ($t\in\{1,2\}$), D1/koło ($t\in\{1,2,3\}$).
+
+\lead{Ręczne wyznaczenie optimum}
+\begin{enumerate}
+\item \textbf{Minimalne dostawy z bilansu (1)–(3):} rama wymaga $648+162-486 = 324$\,szt. (w tyg. 3 musi przyjechać $\ge 162$\,szt. z D2, zam. w tyg. 1, aby nie spaść poniżej $s^{min}=162$); koło wymaga $1\,296+324-972 = 648$\,szt. u jedynego dostawcy D1 ($C=500 \Rightarrow$ min. 2 dostawy).
+\item \textbf{Optymalne partie i konsolidacja:} dla ramy D2 po rabacie kosztuje 345,60\,zł (drożej niż D1 = 345,00\,zł), a dostawa z D1 w tyg. 4 jedzie wspólnym kursem z kołami (oszczędność kursu D2 = 1\,950\,zł). Optymalnie: \textbf{200 ram u D2} (tyg. zam. 1, rabat 4\,\% = 2\,880\,zł) oraz \textbf{124 ramy u D1} (tyg. zam. 1, bez rabatu). Dla koła dostawa w tyg. 2 zbędnie podnosi zapas; optymalnie \textbf{162 koła w tyg. 3} (minimum) i \textbf{486 kół w tyg. 4} (rabat 3\,\% = 1\,385,10\,zł, wspólny kurs D1 z ramami).
+\item \textbf{Funkcja celu (rachunek ręczny):} zakup $200\cdot 360 + 124\cdot 345 + 648\cdot 95 = 176\,340{,}00$\,zł; rabaty $-(2\,880{,}00 + 1\,385{,}10) = -4\,265{,}10$\,zł; transport (3 kursy: D2 t3, D1 t3, wspólny D1 t4) $= 5\,350{,}00$\,zł; zapas $0{,}0045\cdot(360\cdot 848 + 95\cdot 1\,458) = 1\,997{,}055$\,zł. \textbf{Razem: 179\,421,95\,zł.}
+\end{enumerate}
+
+\lead{Porównanie z solverem i kontrola ograniczeń} Uruchomienie \texttt{G07\_P2\_model.py} (40 zmiennych, 58 ograniczeń) daje status \textbf{Optimal} w czasie \textbf{0,02\,s} (\texttt{G07\_P2\_log\_mala.txt}, luka 0\,\%) i wynik \textbf{179\,421,95\,zł} — identyczny co do grosza z rachunkiem ręcznym dla wszystkich 4 zamówień, 3 kursów i stanów zapasów (maks. 712,8\,j.m. w tyg. 1). Niezależna funkcja \texttt{sprawdz()} (bez udziału PuLP) zweryfikowała wszystkie 5 grup ograniczeń i spójność kosztu zarówno dla instancji małej, jak i pełnej:
+
+{\tab\begin{tabularx}{\textwidth}{|P{34mm}|L|P{34mm}|P{42mm}|}
+\hline
+\h \n{Grupa ograniczeń} & \n{Warunek sprawdzany w \texttt{sprawdz()}} & \n{Mała instancja} & \n{Pełna instancja}\\\hline
+I. Zapas i ciągłość (1)–(3) & Bilans $s_{kt}$, $s_{kt}\ge s^{min}_k$, $s_{kN}\ge s^N_k$ & OK ($s_4 = 162 / 324$) & OK ($s_{12} = s^0$, brak braków)\\\hline
+II. Magazyn (4) & $\sum_k v_k s_{kt} \le 2\,500$\,j.m. & OK (maks. 712,8\,j.m.) & OK (maks. 1\,814,4\,j.m. = 72,6\,\%)\\\hline
+III. Dostawcy (5)–(6) & $m_k \le q \le C_{dk} a_{dt}$ & OK (4 zamówienia) & OK (wszystkie 36 zamówień)\\\hline
+IV. Rabaty (7)–(8) & $r=1 \Rightarrow q \ge P_k$, jedna cena & OK (200 $\ge$ 200, 486 $\ge$ 400) & OK (36/36 zamówień $\ge P_k$)\\\hline
+V. Transport (9) & Każda dostawa ma aktywny kurs $z_{d,t+L}$ & OK (3 kursy, 1 wspólny) & OK (23 kursy)\\\hline
+Spójność funkcji celu & Koszt z kontroli = wartość celu solvera & OK (179\,421,95\,zł) & OK (1\,605\,054,48\,zł)\\\hline
+\end{tabularx}}
+
+%---------------------------------------------------------------- 6. Wrażliwość i wnioski
+\section{Ograniczenia aktywne, analiza wrażliwości i wnioski}
+
+\subsection{Ograniczenia aktywne w rozwiązaniu bazowym}
+Analiza rozwiązania optymalnego (skrypt \texttt{wrazliwosc.py}) wskazuje kluczowe wąskie gardła:
+\begin{itemize}
+\item \textbf{Pojemności dostawców (6) – główne ograniczenie aktywne:} aż \textbf{21 z 36 zamówień} wykorzystuje 100\,\% limitu tygodniowego — D2/rama (250\,szt., 6 tyg.), D3/koło (500\,szt., 6 tyg.), D4/napęd (250\,szt., 6 tyg. — wymusza zakup 200 napędów u droższego D3 w tyg. 10), D4/hamulce (350\,szt., 2 tyg.) i D3/siodło (400\,szt., 1 tydz.). Dodatkowo limit \textbf{D1/rama} ($150 < P_{\text{rama}}=200$) strukturalnie blokuje rabat 4\,\% u najtańszego dostawcy ram, wykluczając D1 z planu.
+\item \textbf{Zapas bezpieczeństwa (2)–(3) i zapas końcowy:} zapas schodzi dokładnie do minimum bezpieczeństwa dla ramy (tyg. 3, 6), napędu (tyg. 3) i koła (tyg. 5) (rys. 2, lewy panel); warunek $s_{k,12}=s^N_k$ jest aktywny dla wszystkich 5 komponentów.
+\item \textbf{Progi rabatu (7):} 8 z 36 zamówień trafia dokładnie w próg rabatu (200 napędów u D3, po 300 hamulców u D4 i siodeł u D3).
+\item \textbf{Pojemność magazynu (4) – NIEAKTYWNA:} szczyt w tyg. 12 to 1\,814,4\,j.m. (\textbf{72,6\,\%} z 2\,500\,j.m.; rys. 2, prawy panel), więc magazyn ma ponad 685\,j.m. rezerwy.
+\end{itemize}
+
+\begin{center}
+\includegraphics[width=0.98\textwidth]{G07_P2_rys6_1_zapasy.pdf}
+
+\figcap{2}{Przebieg zapasów w tygodniach zużycia z liniami zapasu bezpieczeństwa $s^{min}_k$ (lewo) oraz wykorzystanie magazynu $W=2\,500$\,j.m. (prawo)}
+\end{center}
+
+\subsection{Analiza wrażliwości}
+Wykonano 9 eksperymentów (zmiana pojedynczego parametru w \texttt{wrazliwosc.py}; każdy rozwiązany do \textbf{Optimal}, gap 0,00\,\%):
+
+{\tab\begin{tabularx}{\textwidth}{|P{8mm}|L|r|r|r|r|r|r|r|}
+\hline
+\h \n{Kod} & \n{Zmiana parametru} & \n{Koszt [zł]} & \n{$\Delta$ koszt [zł]} & \n{$\Delta$ [\%]} & \n{K1 [zł]} & \n{$\Delta$ K1} & \n{K3} & \n{Kursy}\\\hline
+S0 & Wariant bazowy & 1 605 054,48 & 0,00 & 0,00\,\% & 825,65 & 0,00 & 5,81 & 23\\\hline
+S1 & Pojemności dostawców $C_{dk}$ $-$10\,\% & 1 612 320,77 & +7 266,29 & +0,45\,\% & 829,38 & +3,73 & 6,37 & 25\\\hline
+S2 & Pojemności dostawców $C_{dk}$ +10\,\% & 1 600 613,46 & $-$4 441,02 & $-$0,28\,\% & 823,36 & $-$2,29 & 6,21 & 22\\\hline
+\textbf{S3} & \textbf{Pojemność D1 (rama): 150 $\to$ 200 szt.} & \textbf{1 582 613,40} & \textbf{$-$22 441,08} & \textbf{$-$1,40\,\%} & \textbf{814,10} & \textbf{$-$11,55} & 6,21 & 25\\\hline
+S4 & Pojemność D4 (napęd): 250 $\to$ 300 szt. & 1 602 267,43 & $-$2 787,05 & $-$0,17\,\% & 824,21 & $-$1,44 & 5,70 & 22\\\hline
+S5 & Koszt kursu FCA $f_d$ $-$20\,\% & 1 594 022,02 & $-$11 032,46 & $-$0,69\,\% & 819,97 & $-$5,68 & 6,01 & 25\\\hline
+S6 & Koszt kursu FCA $f_d$ +20\,\% & 1 615 502,50 & +10 448,02 & +0,65\,\% & 831,02 & +5,37 & 6,44 & 22\\\hline
+S7 & Stopa zapasu $h \times 2$ (0,45 $\to$ 0,90\,\%/tydz.) & 1 619 241,96 & +14 187,48 & +0,88\,\% & 832,94 & +7,29 & 6,41 & 23\\\hline
+S8 & Plan montażu $B_t$ $-$10\,\% (146 row./tydz.) & 1 448 908,10 & $-$156 146,38 & $-$9,73\,\% & 827,00 & +1,35 & 5,50 & 21\\\hline
+S9 & Plan montażu $B_t$ +10\,\% (178 row./tydz.) & 1 763 158,44 & +158 103,96 & +9,85\,\% & 825,45 & $-$0,20 & 6,59 & 24\\\hline
+\end{tabularx}}
+
+\begin{center}
+\includegraphics[width=0.90\textwidth]{G07_P2_rys6_2_wrazliwosc.pdf}
+
+\figcap{3}{Wrażliwość kosztu jednostkowego K1 na zmianę pojedynczego parametru względem wariantu bazowego (825,65\,zł/rower)}
+\end{center}
+
+Największy wpływ na koszt jednostkowy ma wariant \textbf{S3} (rys. 3): podniesienie limitu ram u D1 ze 150 do 200\,szt./tydz. odblokowuje rabat 4\,\% u najtańszego dostawcy ram i obniża koszt o \textbf{22\,441\,zł} (\textbf{$-$11,55\,zł/rower}, K1 = 814,10\,zł). Plan jest odporny na wzrost stawek transportu FCA (+20\,\% $\Rightarrow$ K1 = 831,02\,zł) oraz podwojenie kosztu zapasu ($h\times 2 \Rightarrow$ K1 = 832,94\,zł) — we wszystkich 9 scenariuszach cel P1 ($\le 840$\,zł/rower) jest spełniony. Zmiana popytu o $\pm 10\,\%$ skaluje koszt całkowity niemal proporcjonalnie ($\approx \pm 9{,}8\,\%$) przy stabilnym K1.
+
+\subsection{Wpływ na KPI z P1, wnioski dla kierownika i ograniczenia modelu}
+{\tab\begin{tabularx}{\textwidth}{|L|r|r|r|r|P{38mm}|}
+\hline
+\h \n{KPI} & \n{Obecnie (P1)} & \n{Cel (P1)} & \n{Reguła prosta} & \n{Model MILP} & \n{Realizacja celu}\\\hline
+\textbf{K1} Koszt zaopatrzenia [zł/rower] & 900,00 & $\le 840{,}00$ & 903,80 & \textbf{825,65} & Tak (zapas 14,35\,zł/row.)\\\hline
+\textbf{K2} Terminowość dostaw [\%] & 85\,\% & $\ge 95\,\%$ & – & – & Zależy od procesu (P3)\\\hline
+\textbf{K3} Rotacja zapasów [razy / 12 tyg.] & 3,00 & $\ge 4{,}00$ & 3,76 & \textbf{5,81} & Tak (+45\,\% ponad cel)\\\hline
+\end{tabularx}}
+
+\lead{Rekomendacje dla Kierownika zakupów} (1) \textbf{Wdrożyć cotygodniowe planowanie z modelem MILP} zamiast zamówień ad hoc — daje to oszczędność \textbf{151\,926\,zł w 12 tygodni} (ok. 658\,tys.\,zł/rok, $-$8,65\,\%) i podnosi rotację do 5,81. (2) \textbf{Negocjować z D1 zwiększenie limitu ram ze 150 do min. 200\,szt./tydz.} — największa dźwignia kosztowa (dodatkowe $-$22\,441\,zł / 12\,tyg., tj. $-$11,55\,zł/rower). (3) \textbf{Konsolidować kursy FCA} u D3 (koła + siodła) i D4 (napędy + hamulce) oraz \textbf{nie rozbudowywać magazynu} (wykorzystanie maks. 72,6\,\%).
+
+\lead{Ograniczenia modelu} Model zakłada deterministyczny popyt ($B_t = 162$) i stałe czasy dostaw (brak losowych opóźnień i zakłóceń — do analizy w P3), stały koszt kursu FCA bez limitu ładowności pojazdu, kontrolę pojemności magazynu $W$ na koniec tygodnia (nie w chwili dostawy) oraz wycenę zapasu po stałej cenie najszybszego dostawcy $w_k$.
+
+\lead{Użycie AI} \input{nota_ai}
+
+%---------------------------------------------------------------- Części końcowe
+\section*{Podział pracy}
+\input{wklad}
+
+\section*{Załączniki (pliki)}
+\input{zalaczniki}
+
+\vspace{2pt}
+\input{lista_kontrolna}
+\end{document}

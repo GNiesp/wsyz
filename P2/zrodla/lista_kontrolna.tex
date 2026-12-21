@@ -1,0 +1,12 @@
+\textbf{Lista kontrolna}
+\begin{itemize}[label=$\boxtimes$]
+\item Układ i kolejność rozdziałów 1–6 zgodne z zasadami, limit $\le 8$ stron, pliki nazwane \texttt{G07\_P2\_*}.
+\item Problem decyzyjny powiązany z zadaniem BPMN „Wyznacz plan zamówień” oraz obiektami danych z P1.
+\item Specyfikacja matematyczna niezależna od danych: 5 zbiorów, parametry z jednostkami, zmienne z typami, funkcja celu i 5 grup ograniczeń z komentarzem.
+\item Dane w osobnym pliku \texttt{G07\_P2\_dane.xlsx}; każda liczba ma źródło (W1–W5, M) lub jest oznaczona jako założenie (Z).
+\item Model MILP spełnia wymogi rozmiaru ($\ge 3$ zbiory indeksów, 12 tygodni, zmienne binarne, 5 grup ograniczeń, 512 zmiennych $\ge 100$) i działa w darmowym solverze HiGHS (< 10 s, luka 0,00\,\%).
+\item Dołączono kod modelu, arkusz danych, wyniki oraz log solvera; przeprowadzono weryfikację ręczną na małej instancji oraz niezależną kontrolę ograniczeń.
+\item Porównano wynik optymalny z rozwiązaniem odniesienia (reguła prosta) w zł i w \%.
+\item Omówiono ograniczenia aktywne, analizę wrażliwości, wpływ na KPI (K1, K3), wnioski dla kierownika i ograniczenia modelu; wszystkie rysunki są ponumerowane i omówione.
+\item Spójność nazw i liczb między tekstem, wykresami, arkuszami \texttt{.xlsx} i logiem solvera; opisano użycie AI i sposób weryfikacji.
+\end{itemize}
